@@ -32,6 +32,7 @@ export default function ContactForm({ isOpen, onClose, initialCar = null, initia
   const [errorMsg, setErrorMsg] = useState('');
 
   const [formData, setFormData] = useState({
+    website: '', // hidden box: people never see it, bots fill it in
     fullName: '',
     email: '',
     phone: '',
@@ -117,6 +118,19 @@ export default function ContactForm({ isOpen, onClose, initialCar = null, initia
 
           {!submitted ? (
             <form onSubmit={handleSubmit} className="space-y-5">
+              {/* Hidden from people (and from screen readers); bots that fill every box fill this one. */}
+              <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+                <label>
+                  Website
+                  <input
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={formData.website}
+                    onChange={(e) => handleChange('website', e.target.value)}
+                  />
+                </label>
+              </div>
               {errorMsg && (
                 <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs flex items-center space-x-2">
                   <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
