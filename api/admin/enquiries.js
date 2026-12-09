@@ -2,10 +2,8 @@ import { verifySessionToken } from '../_lib/auth.js';
 import { listEnquiries } from '../_lib/db.js';
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-
+  // No Access-Control-Allow-Origin header: the site's own pages call this from
+  // the same address, so no other website needs to. Browsers on other sites are blocked.
   if (req.method === 'OPTIONS') {
     return res.status(200).end();
   }
